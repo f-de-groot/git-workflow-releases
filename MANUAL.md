@@ -445,6 +445,12 @@ until you open it.
   also in the middle of an answer. A `/model` or `/effort` typed in the chat shows there too;
   **New conversation** under the field (or **/clear**) starts a new
   conversation in the same tab.
+- **Extra agents:** by default Claude does the work itself and starts no subagents. Check
+  **Use extra agents** under the field and pick a number (1-5): Claude may then start up to that
+  many subagents for each prompt you send, only where they help (independent work in parallel,
+  for example). The setting goes along with each prompt as it is sent, so one prompt can allow
+  three agents and the next none; a task waiting in line keeps the value it was given with.
+  Multi-agent workflows are not available in the chat.
 - **Tasks:** the **Tasks** button (in a chat) opens a column with the tasks of the conversation in
   that chat; **All chats** shows every task of the repository. After **/resume** the tasks of the
   conversation you picked come back, and its prompts that were never a task (typed in Claude Terminal,
