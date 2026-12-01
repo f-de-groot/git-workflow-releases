@@ -278,12 +278,35 @@ branch can only be checked out in one worktree at a time.
   not. A web link opens in the browser, a link to another file in the repository opens it as a
   tab, and an image that cannot be shown here (a path inside the repository, for one) shows its
   alt text instead.
-- **Ctrl+click a name or an import** (or put the caret on it and press **Ctrl+B**) jumps to where
-  it is defined. The column beside the code lists the symbols in the file and filters as you type.
+- **Ctrl+click a name** - a function, method, class, constant, enum case or variable - and a
+  popup lists where it is **defined** and, below that, **every file it is used in**, with the
+  matching lines. The definition is selected, so **Enter** goes there; **Up** and **Down** walk the
+  usages, and typing filters the list by path. The line you clicked is marked **clicked**. The
+  usages are every place the exact name is written as a word, in any type of file; ignored
+  files and vendor folders are left out.
+- **Ctrl+click an import** (a path in quotes) opens that file. **Ctrl+B** on a name jumps straight
+  to its definition, without the list. Hold **Ctrl** over the code and the name or import under the
+  pointer is underlined: that is what a click opens. **Ctrl+Alt+B** on an interface or class lists
+  where it is implemented or extended (`implements`, `extends`, Rust's `impl ... for`); on a method
+  name with no such answer, every declaration of that name.
+- **Find your way in a file.** Put the caret on a name and every other place it appears in the file
+  is marked; a selection on one line marks the other places that text appears. Stripes beside the
+  scrollbar show where they are, along with the matches of **Ctrl+F** and the problems the
+  language server reports. The column beside the code lists the symbols in the file and filters as
+  you type; **Ctrl+F12** opens the same list as a popup to type in (`gtu` finds `getUser`), with the
+  one the caret is in selected. **Alt+Up** and **Alt+Down** go to the previous or next function,
+  method or class.
+- **Back and forward.** Every jump - to a definition, a search hit, a line, another file - is
+  remembered. **Ctrl+Alt+Left** (or the mouse's back button) goes back to where you were,
+  **Ctrl+Alt+Right** (or the forward button) forward again. **Ctrl+Shift+Backspace** goes to the
+  place you last edited; press it again for the one before. **Ctrl+Shift+E** lists these recent
+  locations with the line that is there, the ones you edited marked **edited**.
 - **Ctrl+G** goes to a line: type `42`, or `42:7` for a column as well, and press **Enter**.
 - **Ctrl+F** finds text in the open file. Every match is marked, the current one stronger;
   **Enter** or **F3** goes to the next one, **Shift+Enter** or **Shift+F3** to the previous one,
-  **Aa** matches case and **Esc** closes the bar with the match still selected. Text you selected
+  the three buttons (or **Alt+C**, **Alt+W**, **Alt+R**) match case, find whole words only, or read
+  the query as a regular expression (`$1` in the replacement is its first group), and **Esc**
+  closes the bar with the match still selected. Text you selected
   on one line becomes the search. **Ctrl+R** opens the same bar with a replace row: **Replace**
   (or **Enter** in that box) replaces the current match and moves on, **Replace all** does every
   match at once. Both are one **Ctrl+Z** away.
@@ -307,7 +330,7 @@ branch can only be checked out in one worktree at a time.
     one, **Esc** closes the list;
   - hovering over a class, function or variable shows its signature and doc comment, and the
     parameters of a call show while you type them;
-  - **Ctrl+click** and **Ctrl+B** jump to the definition through the language server, into
+  - **Ctrl+click** and **Ctrl+B** find the definition through the language server, into
     `vendor/` and `node_modules/` too; when it has no answer, the app's own search takes over as
     before;
   - **Alt+F7** (or **Shift+F12**) finds the usages of what the caret is on: one goes there
@@ -331,8 +354,13 @@ branch can only be checked out in one worktree at a time.
   **Ctrl+Shift+[** folds the block the caret is in and **Ctrl+Shift+]** unfolds it.
 - Every tab keeps its own undo history (**Ctrl+Z**, **Ctrl+Y** or **Ctrl+Shift+Z**) for as long as
   it is open.
+- **The tree shows what git sees:** a changed file's name takes the colour of its status in the Git
+  view (modified, added, renamed, conflicted; a new file counts as added), and so does its tab. A
+  folder with a change somewhere inside it is coloured as modified, so you can follow the colour
+  down to the file. **Alt+F1** unfolds the tree to the file on screen and selects it; the pin
+  above the tree does that for every file you open.
 - **Right-click a file or folder** for new file, new folder, cut, copy, paste, duplicate, rename,
-  copy path, **Show in File Explorer**, file history or blame, and last **Delete** (to the Recycle
+  copy path, **Find in folder…**, **Show in File Explorer**, file history or blame, and last **Delete** (to the Recycle
   Bin, so it can be restored). **New file** and **New folder** on a file create it in the folder
   that file sits in; right-click the empty space below the rows for the repository root.
   **Drag a row onto a folder** to move it, or hold **Ctrl** while dropping to copy it. The buttons
@@ -365,9 +393,30 @@ branch can only be checked out in one worktree at a time.
   folders such as `vendor/` and `node_modules/` as well; they are listed after the project's own
   files. The box starts unticked every time, and while it is, the popup says how many matches it
   left out.
-- **Press the right Shift twice** (or **Ctrl+Shift+F**) to search the repository in the sidebar:
-  file names and the contents of every file, in one list. Ignored files and vendor folders are
-  left out here.
+- The same popup has two more tabs (**Tab** walks them): **Classes** (**Ctrl+N**) finds a class,
+  interface, trait or enum by name, **Symbols** (**Ctrl+Alt+Shift+N**) a function, method, constant,
+  enum case or variable. The match is loose and capitals count as initials: `UC` finds
+  `UserController`. The app's own search covers the project's files in every language; when a
+  language server runs for the repository, what it knows is added, dependencies included (marked
+  **dependency**). **Enter** opens the file at the declaration.
+- **Press the right Shift twice** (or **Ctrl+Shift+F**, or the magnifier above the tree) for
+  **Search in files**: a popup that searches file names and the contents of every file, in one
+  list. **Up** and **Down** walk the results and **Enter** opens one at its line. **Select text in
+  a file first** and **Ctrl+Shift+F** searches for that text straight away. The buttons beside
+  the box (or **Alt+C**, **Alt+W**, **Alt+R**) match case, find whole words only, or treat the
+  query as a regular expression. The lines come in their syntax colours, and below the list a
+  preview shows the lines around the selected hit. The popup remembers the last search. Ignored
+  files and vendor folders are left out here.
+  - **File mask:** type globs in the mask field, separated by commas - `*.php, *.ts` - and a leading
+    `!` leaves files out (`!*.test.ts`).
+  - **Find in folder…** on the right-click menu of the tree searches only that folder (for a file,
+    the folder it is in), even when it is `vendor/` or ignored. The popup shows **in** *folder*;
+    its **x** searches the whole project again.
+  - **Replace in files:** **Ctrl+Shift+R** (or the replace button in the popup) shows a second row.
+    **Replace all** (or **Enter** in that box) first says how many matches in how many files will
+    change. Files open in a tab change in their editor, so **Ctrl+Z** there takes it back; files that
+    are not open are written to disk straight away. With **Regex** on, `$1` in the replacement is
+    the first group.
 
 ## Issues and pull requests
 
@@ -657,16 +706,27 @@ find one by what it does or by its key.
 | **Ctrl+Enter**, **Shift+Enter** | A new line in Claude's input box instead of sending the prompt |
 | **Ctrl+S** | Save the file you are editing in the Explorer now |
 | **Left Shift twice**, **Ctrl+Shift+N** | Go to any file in the project by name; twice again includes ignored files and dependencies (Explorer) |
-| **Right Shift twice**, **Ctrl+Shift+F** | Search file names and the contents of every file (Explorer) |
+| **Right Shift twice**, **Ctrl+Shift+F** | Search file names and the contents of every file; with text selected in a file, search for that text (Explorer) |
+| **Ctrl+Shift+R** | Replace in every file; with text selected in a file, that text (Explorer) |
+| **Ctrl+N** | Go to a class, interface, trait or enum by name (Explorer) |
+| **Ctrl+Alt+Shift+N** | Go to a function, method, constant or other symbol by name (Explorer) |
 | **Ctrl+E** | Recently used files (Explorer) |
+| **Ctrl+Shift+E** | Recent locations: where you jumped from and what you edited (Explorer) |
+| **Ctrl+Alt+Left**, **Ctrl+Alt+Right** | Back to where you were, and forward again; the mouse's back and forward buttons too (Explorer) |
+| **Ctrl+Shift+Backspace** | The place you last edited; again for the one before (Explorer) |
+| **Alt+F1** | Show the open file in the tree (Explorer) |
 | **Ctrl+G** | Go to a line in the open file (Explorer) |
+| **Ctrl+click** | On a name: where it is defined and every file it is used in. On an import: open that file (Explorer) |
 | **Ctrl+B** | Go to where the name under the caret is defined (Explorer) |
+| **Ctrl+Alt+B** | Where the interface or class under the caret is implemented or extended (Explorer) |
+| **Ctrl+F12** | The structure of the file in a popup, to type in (Explorer) |
+| **Alt+Up**, **Alt+Down** | The previous or next function, method or class (Explorer) |
 | **Alt+F7**, **Shift+F12** | Find the usages of the name under the caret (Explorer, with a language server) |
 | **Ctrl+Space** | Show the suggestions for what you are typing (Explorer, with a language server) |
 | **Shift+F6** | Rename the name under the caret everywhere it is used (Explorer, with a language server) |
 | **Ctrl+Alt+L**, **Shift+Alt+F** | Reformat the file, or the selection (Explorer, with a language server) |
 | **Alt+Enter** | Quick fixes and refactorings for the caret or the selection (Explorer, with a language server) |
-| **Ctrl+F**, **F3**, **Shift+F3** | Find in the open file, next and previous match (Explorer) |
+| **Ctrl+F**, **F3**, **Shift+F3** | Find in the open file, next and previous match; **Alt+C**, **Alt+W**, **Alt+R** for case, whole words, regular expression (Explorer) |
 | **Ctrl+R** | Find and replace in the open file (Explorer) |
 | **Ctrl+/** | Comment the selected lines out or back in (Explorer) |
 | **Ctrl+D** | Duplicate the line or the selection (Explorer) |
