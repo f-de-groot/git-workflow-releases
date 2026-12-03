@@ -500,6 +500,10 @@ until you open it.
   for example). The setting goes along with each prompt as it is sent, so one prompt can allow
   three agents and the next none; a task waiting in line keeps the value it was given with.
   Multi-agent workflows are not available in the chat.
+- **Stop an agent:** while agents run, the *agents running* line above the field lists them, each
+  with a stop button (and **Stop all** when there are more). A stopped agent does not finish its
+  work; Claude is told and carries on without it. When the answer is in but something still runs
+  in the background, that line has a **Stop** button too, for commands as well as agents.
 - **Tasks:** the **Tasks** button (in a chat) opens a column with the tasks of the conversation in
   that chat; **All chats** shows every task of the repository. After **/resume** the tasks of the
   conversation you picked come back, and its prompts that were never a task (typed in Claude Terminal,
