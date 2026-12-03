@@ -91,7 +91,7 @@ Every button has one place, decided by what it works on:
   **Preview** (the local site of the repository or worktree on screen) on the far right in
   every view, with a green dot when the local web server serves it. The view you are in is
   the blue one. In the Claude view the order is **Tasks** (a chat) or **Prompt history** (Claude
-  Terminal), **Artifacts**, **Skills**, **Checklist**, **Preview**. In the Claude and Terminal views a new session is the **+** right
+  Terminal), **Skills**, **Presentation**, **Preview**. In the Claude and Terminal views a new session is the **+** right
   after the last session tab. In a narrow window the
   other views show only their icon. Views you never use can be switched off in
   **Settings -> General**.
@@ -491,11 +491,15 @@ until you open it.
   repository; arrows pick one, **Enter** runs a command at once and **Tab** fills it in to add
   something after it. **Esc** (or **Stop**) ends the answer. The model and the effort are shown under the field
   from the moment the chat starts, and each is a menu: a switch holds from Claude's next step,
-  also in the middle of an answer. A `/model` or `/effort` typed in the chat shows there too;
-  **New conversation** under the field (or **/clear**) starts a new
-  conversation in the same tab.
+  also in the middle of an answer. The model menu lists the models your Claude Code offers: first
+  the ones that follow each new generation (Fable, Opus, Sonnet, Haiku), then under *Other
+  versions* the older and earlier versions it still has (Opus 4.8, Sonnet 4.6, ...), which stay on
+  that one version. A `/model` or `/effort` typed in the chat shows there too;
+  the **new conversation** button (a speech bubble with a plus, next to the send button) or
+  **/clear** starts a new conversation in the same tab. The keyboard icon next to the send button
+  lists the keys of the field; rest the pointer on a checkbox under the field to see what it does.
 - **Extra agents:** by default Claude does the work itself and starts no subagents. Check
-  **Use extra agents** under the field and pick a number (1-5): Claude may then start up to that
+  **Agents** under the field and pick a number (1-5): Claude may then start up to that
   many subagents for each prompt you send, only where they help (independent work in parallel,
   for example). The setting goes along with each prompt as it is sent, so one prompt can allow
   three agents and the next none; a task waiting in line keeps the value it was given with.
@@ -546,9 +550,11 @@ until you open it.
   them by where they run. Most run in the chat itself. **/resume** (pick up an earlier
   conversation in this folder, listed by the name you gave it with **/rename**), **/status**, **/memory** (open the CLAUDE.md files), **/export**
   (copy or save the conversation as Markdown), **/add-dir** (let Claude work in another folder
-  too), **/plan** and **/exit** are done by the app. **/plan** switches plan mode on: Claude looks
-  around and proposes a plan, and changes nothing until you type **/plan** again or click **Plan
-  mode** by the input; **/plan add a login page** switches it on and asks for that plan at once.
+  too), **/plan** and **/exit** are done by the app. **/plan** switches plan mode on, like the
+  **Plan mode** checkbox under the field: Claude looks around and proposes a plan, and changes
+  nothing. Once Claude has answered, plan mode goes off by itself, so your next prompt can carry
+  the plan out; uncheck the box (or type **/plan** again) to end it sooner. **/plan add a login
+  page** switches it on and asks for that plan at once.
   **/exit** (or **/quit**) closes the tab and ends its Claude session. The few that only Claude Code's own interface has, such as
   **/permissions**, **/hooks**, **/rewind** and **/login**, are marked *Claude Terminal*: they
   switch the tab to Claude Terminal on the same conversation and run there. Commands marked *uses
@@ -565,8 +571,15 @@ until you open it.
 - **How large the conversation is** shows under the field ("42k context"). Every step sends the
   whole conversation to Claude again, so a long one uses up your Claude limits faster even when
   the prompts are short. From 150k it turns amber, from 400k red, and **Compact** (a summary
-  replaces the conversation) and **New conversation** appear beside it. Starting a new task in a
-  new conversation is the cheapest habit.
+  replaces the conversation) appears beside it. Starting a new task in a new conversation (the
+  button with the speech bubble and plus) is the cheapest habit.
+- **Auto compact** (under the field, on by default): before the next task in the queue goes to
+  Claude, the app looks at the size of the conversation. From the threshold on (400k by default,
+  shown beside the box) it first compacts the conversation, then sends the task on the summary.
+  Click the threshold to change it in **Settings -> Claude** (between 50k and 1000k). Press **Esc**
+  while it compacts to stop it: the task goes back in line and the queue waits for **Resume**.
+- **Plan mode** (under the field): Claude looks around and proposes a plan, and changes no files.
+  The box unchecks by itself once Claude has answered, so your next prompt can carry the plan out.
 - **In a folder Claude Code does not trust yet,** a chat first asks whether you trust its files,
   because Claude then runs that folder's tools and hooks. **Open in Claude Terminal** asks Claude Code's
   own question instead.
@@ -595,17 +608,12 @@ until you open it.
   everything you asked that session, numbered and timed, with **Reuse** and **Copy** per line.
   Claude's answers bury your questions otherwise. After a `/resume` the prompts of the session you
   picked up appear above the ones you gave here, under a **Resumed here** line.
-- **Artifacts:** the **Artifacts** button (Claude view), next to **Skills**, lists the artifacts Claude published on claude.ai from a Claude Code session
-  in this repository or one of its worktrees, newest first, with their count on the button. Click
-  one to open it: in the Claude desktop app when that is installed, in your browser otherwise.
-  With the desktop app installed, **Open in browser** at the end of a row opens it in the browser
-  instead.
-  The list is read from Claude Code's own session history on this computer, so an artifact made
-  from claude.ai in the browser or on another computer does not appear.
-- **Skills:** the **Skills** button (Claude view), next to **Artifacts**, lists the Claude
+- **Skills:** the **Skills** button (Claude view) lists the Claude
   Code skills a session here can use: your personal ones (every project), the ones of this
   repository (`.claude/skills`, checked in with it), and read-only the ones from your claude.ai
-  account and from installed plugins. Claude picks a skill by itself when a request matches its
+  account and from installed plugins. Each row shows the skill's name only; rest the pointer on
+  it (or reach it with the arrow keys) and its description and file appear beside it. Claude
+  picks a skill by itself when a request matches its
   description; **Use** at the end of a row types its command into the session to run it
   explicitly. With a long list, type in the search field at the top to find a skill by name or
   description (Enter opens the first hit), and click a group heading to fold or unfold it; the
@@ -629,17 +637,14 @@ until you open it.
 - **Drag a file onto a terminal tab** (a screenshot, say) and its path lands on the prompt, ready
   for you to type a question after it.
 
-## Checklist and client presentation
+## Client presentation
 
-When Claude has worked on something, the **Checklist** menu (Claude view) turns what that
-session changed into one of two things. Both are written by the session on screen, which knows
-what it did. Switch the menu on with **Checklist and client presentation** under
-**Settings -> Claude**.
+When Claude has worked on something, the **Presentation** button (Claude view) turns what that
+session changed into slides for the client, saved as a PDF to send. They are written by the
+session on screen, which knows what it did. Switch the button on with **Client presentation**
+under **Settings -> Claude**.
 
-- **Checklist:** Claude publishes an artifact with every change of the session, grouped by subject
-  and numbered A1, A2, B1 and so on, each with a checkbox and a line on what to check and where.
-  Tick the points off as you go; the artifact keeps them ticked.
-- **Presentation for the client:** fill in the client's name, who it is addressed to (optional; the
+- **Making one:** fill in the client's name, who it is addressed to (optional; the
   text is written to them and their name is on the cover), the website for the links (see below)
   and the language. Then choose **what it is about**:
   - **This Claude session** - the files this session changed, committed or not. The dialog shows
@@ -656,8 +661,11 @@ what it did. Switch the menu on with **Checklist and client presentation** under
   off until you choose. **Anything to stress or leave out** passes a note to Claude with the
   subject. The session then lists what the subject holds and writes the slides, in plain words
   without code or jargon, and the app takes screenshots of the pages where it can be seen. The
-  slides are in the website's house style: the logo, support colour and font are looked up in
-  the project, and the logo and colour can be changed in the dialog.
+  slides are in the house style of the repository the session works in: its logo, support colour
+  and font are looked up there, and the logo and colour can be changed in the dialog. The pages
+  are always light, so the PDF reads well on screen and on paper; when the repository has a
+  logo for light and one for dark backgrounds, the light-background one is used, and a white
+  logo is drawn dark.
   - **Edit text and screenshots** lets you change every word on the slides before it goes out -
     the text Claude wrote, but also the headings, the labels on the cover, the date, the figures
     next to the summary, the column headings and the pages listed under a change - and add,
@@ -688,8 +696,8 @@ what it did. Switch the menu on with **Checklist and client presentation** under
   status** or a commit, and your own `.gitignore` is not touched.
 
 Your company name and logo are set once under **Settings -> Claude**, **Presentations are
-prepared by**. They are in the dark band on the cover, where the logo is shown in white - so a
-logo in one colour (an SVG is best) works well.
+prepared by**. They are in the light band at the bottom of the cover; the logo keeps its own
+colours there, and a white logo is drawn dark. An SVG works best.
 
 ## Keyboard shortcuts
 
@@ -753,10 +761,11 @@ it to read the explanation, or click it to keep it open.
 
 - **Workspace** - identities and their GitHub/Bitbucket accounts, and the SSH key per provider.
 - **Claude** - **Use Claude** on or off, the model and effort a new Claude session starts
-  with, whether it opens in GitWorkflow Chat or Claude Terminal and how much of Claude's work a chat shows, the model and effort for resolving conflicts, the model that writes commit messages, the
+  with, whether it opens in GitWorkflow Chat or Claude Terminal and how much of Claude's work a chat shows, **Auto compact**
+  and the conversation size it starts from, the model and effort for resolving conflicts, the model that writes commit messages, the
   command a new Claude session runs, and
   the check that tells you whether Claude is usable. **Claude Code default** leaves the choice to
-  your own Claude Code settings. **Checklist and client presentation** switches the Checklist menu
+  your own Claude Code settings. **Client presentation** switches the Presentation button
   on, with the default screenshot sizes and the name and logo your presentations are signed with.
 - **Repository** - commit signing (GPG or SSH, with **Test signing** that signs a throwaway
   object), the external editor, the default worktree folder, what gets copied into a new
