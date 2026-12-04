@@ -81,7 +81,8 @@ Every button has one place, decided by what it works on:
 - **Top row - the repository and the app:** the **repository tabs** on the left - every open repo
   is a tab with the project's favicon (or the app icon when it has none) and its name, plus the
   number of commits a push would send on the open one, and they are remembered between sessions. On the right **Repos**, then
-  **Worktree** inside a worktree, and then **PR review** and **Settings** (click it again, or the close button in
+  **Worktree** inside a worktree, and then **Pull requests** (once you have signed in to GitHub or
+  Bitbucket), **PR review** and **Settings** (click it again, or the close button in
   Settings, to close it). With repo tabs switched off, the repo and current branch are shown
   instead.
 - **Second row - the views:** **Git** (Ctrl+1), **Claude** (Ctrl+2), **Explorer** (Ctrl+3),
@@ -448,6 +449,25 @@ row opens a session of its own for any pull request URL you paste into it. When 
 tab finishes while you are elsewhere, you get a notification and the Claude mark on the tab beats
 until you open it.
 
+### The pull request overview
+
+**Pull requests** in the top row lists the open pull requests of all your accounts together: on
+GitHub those of your organisations and your own repositories, on Bitbucket those of the
+workspaces set in Settings -> Workspace (only repositories updated in the last 30 days). The
+number on the button is the new pull requests you have not approved yet. Three tabs:
+
+- **New** - opened by a colleague in the last 7 days (the number is a setting) and not a draft.
+- **Mine** - your own open pull requests, drafts included, so you see what is still waiting.
+- **All** - every open pull request, grouped per repository.
+
+Each row shows the repository, number, author, age and branches, and where the pull request
+stands: **Not reviewed**, **In review**, **Changes requested** or **Approved**, plus **Approved by
+you** when you approved it yourself. Click the title to open it in the browser.
+
+With the background check on, the app looks every 5 minutes and sends a Windows notification for
+new pull requests and for a colleague approving one of yours. Clicking it opens the overview on
+the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
+
 ## Terminals and Claude
 
 - **Terminal** (with a +) opens a shell (PowerShell on Windows), **Claude** (with a +) opens one
@@ -759,7 +779,9 @@ The shortcuts work while you are typing in a terminal; the shell does not see th
 Every option explains itself behind a **?** icon next to it or next to its section title: hover
 it to read the explanation, or click it to keep it open.
 
-- **Workspace** - identities and their GitHub/Bitbucket accounts, and the SSH key per provider.
+- **Workspace** - identities and their GitHub/Bitbucket accounts, the SSH key per provider, and
+  **Pull requests**: how many days a pull request counts as new (1-30, default 7) and the
+  background check for new pull requests and approvals.
 - **Claude** - **Use Claude** on or off, the model and effort a new Claude session starts
   with, whether it opens in GitWorkflow Chat or Claude Terminal and how much of Claude's work a chat shows, **Auto compact**
   and the conversation size it starts from, the model and effort for resolving conflicts, the model that writes commit messages, the
