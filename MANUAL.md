@@ -603,9 +603,12 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 - **In a folder Claude Code does not trust yet,** a chat first asks whether you trust its files,
   because Claude then runs that folder's tools and hooks. **Open in Claude Terminal** asks Claude Code's
   own question instead.
-- **Tools that need your approval** are refused in a chat when your Claude command does not skip
-  permissions (the default command does); the chat says so. Use **Show in Claude Terminal** to approve
-  them there.
+- **Tools that need your approval** are asked about in the chat: a card above the field shows what
+  Claude wants to do (the command, the file or the tool) with **Allow**, **Allow for this session**
+  (the same again without asking, until the session ends; nothing is saved in your settings) and
+  **Deny**. This happens mostly in plan mode, which asks before anything that does not only look
+  around, even when your Claude command skips permissions. The tab waits for your answer, with a
+  notification when you are elsewhere; **Stop** denies what is still open.
 - **What Claude is doing** shows as a dot after the title of its tab: coral and pulsing while
   Claude works, a yellow ring while it waits for your answer (a permission question, say), and green for
   an answer that finished while you were looking elsewhere - until you look at that tab. Hover the
@@ -659,10 +662,12 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 
 ## Client presentation
 
-When Claude has worked on something, the **Presentation** button (Claude view) turns what that
-session changed into slides for the client, saved as a PDF to send. They are written by the
-session on screen, which knows what it did. Switch the button on with **Client presentation**
-under **Settings -> Claude**.
+The **Presentation** button (Claude view) turns work into slides for the client, saved as a PDF to
+send: work that is done (what a session or a branch changed, or the website as a whole), or work
+that is still to be done, as a proposal. A separate Claude run writes them: it only reads the
+repository, uses the model and effort set for presentations, and leaves your session free to go
+on with other work. Switch the button on with **Client presentation** under **Settings ->
+Claude**.
 
 - **Making one:** fill in the client's name, who it is addressed to (optional; the
   text is written to them and their name is on the cover), the website for the links (see below)
@@ -676,11 +681,22 @@ under **Settings -> Claude**.
   - **The whole website** - not a set of changes, but the site itself. Answer **What should it
     show?** (a tour of the main pages, or what the website can do), fill in its address and how
     many pages it may cover at most. This takes longer: Claude goes through the site.
+  - **A plan, before the work** - a proposal for work that has not been done yet. Write or paste
+    the request on the right (a client's e-mail, a few lines on what is to be built), or pick
+    **Open a plan** for a plan Claude Code wrote in plan mode or any Markdown, text or HTML file.
+    **Write a plan from this** lets Claude read the code the request touches and turn it into a
+    plan - goal, current situation, proposal, approach, questions for the client and technical
+    notes - which you can correct (**Edit** / **Preview**) before the slides are made. The slides
+    are then worded as a proposal, with an **Approach** slide for the steps of the work and the
+    client's questions as **Open questions**. Claude never adds dates or prices the plan does not
+    contain.
 
-  When the choice is clear, the app picks it for you; otherwise **Make the presentation** stays
-  off until you choose. **Anything to stress or leave out** passes a note to Claude with the
-  subject. The session then lists what the subject holds and writes the slides, in plain words
-  without code or jargon, and the app takes screenshots of the pages where it can be seen. The
+  When the choice is clear, the app picks it for you; with no work in the session and no branch,
+  it starts on the plan. **Make the presentation** stays off until the choice has something in it.
+  **Anything to stress or leave out** passes a note to Claude with the subject. Claude then lists
+  what the subject holds and writes the slides, in plain words without code or jargon, and the app
+  takes screenshots of the pages where it can be seen, a few at a time. While Claude works, the
+  dialog shows how long it has been running and what it is reading; **Stop** ends it. The
   slides are in the house style of the repository the session works in: its logo, support colour
   and font are looked up there, and the logo and colour can be changed in the dialog. The pages
   are always light, so the PDF reads well on screen and on paper; when the repository has a
@@ -788,7 +804,9 @@ it to read the explanation, or click it to keep it open.
   command a new Claude session runs, and
   the check that tells you whether Claude is usable. **Claude Code default** leaves the choice to
   your own Claude Code settings. **Client presentation** switches the Presentation button
-  on, with the default screenshot sizes and the name and logo your presentations are signed with.
+  on, with the model and effort presentations are written with (Sonnet at medium effort by
+  default, for speed), the default screenshot sizes and the name and logo your presentations are
+  signed with.
 - **Repository** - commit signing (GPG or SSH, with **Test signing** that signs a throwaway
   object), the external editor, the default worktree folder, what gets copied into a new
   worktree, the browser preview and the local site server. The first time a new external editor
