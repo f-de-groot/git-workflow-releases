@@ -87,8 +87,8 @@ Every button has one place, decided by what it works on:
   is a tab with the project's favicon (or the app icon when it has none) and its name, plus the
   number of commits a push would send on the open one, and they are remembered between sessions. On the right **Repos**, then
   **Worktree** inside a worktree, and then **Pull requests** (once you have signed in to GitHub or
-  Bitbucket), **PR review**, **Settings** (click it again, or the close button in
-  Settings, to close it) and, on the far right, **Shortcuts**. With repo tabs switched off, the
+  Bitbucket), **PR review**, the keyboard button (**F1**, the shortcuts) and **Settings** (click it
+  again, or the close button in Settings, to close it). With repo tabs switched off, the
   repo and current branch are shown instead.
 - **Second row - the views:** **Git** (Ctrl+1), **Claude** (Ctrl+2), **Explorer** (Ctrl+3),
   **Terminal** (Ctrl+4), **Issues** (Ctrl+5) and **Worktrees** (Ctrl+6) on the left, and on the
@@ -117,6 +117,28 @@ Every button has one place, decided by what it works on:
 - **Status bar** at the bottom: what the app is doing right now (fetching, pulling, refreshing,
   with a green check when it is done), and on the right the Claude model and your plan usage
   (see *Terminals and Claude*).
+
+### A view in a separate window
+
+The **Git**, **Explorer**, **Issues** and **Worktrees** views can each be opened in a window of
+their own, per repository: the window button at the far right of the view bar opens the view of
+the repository on screen beside the main window. The Explorer of one repository and the Explorer
+of another can each have their own window; asking for one that is already open brings it to the
+front.
+
+- The window shows that one view of that one repository, with the view's own buttons at the top
+  and **Dock back** at the far right. Closing the window does the same: the view goes back into
+  the main window, and nothing is lost.
+- In the main window that view shows **is open in a separate window**, with **Show window** and
+  **Dock back**.
+- An action that belongs to another view goes to the window that has it: **Show in Explorer**
+  from the Git view opens the file in the separate Explorer window, a worktree opened from a
+  separate Worktrees window opens as a repository tab in the main window.
+- The Explorer saves its open files before it moves, and opens them again in the new window.
+- **Closing a repository tab** closes its separate windows as well, and **closing the app**
+  closes them all. A file that could not be saved is asked about first; keep it and the window,
+  and the tab or the app, stays open.
+- Settings, the theme and the hosting accounts are the same in every window.
 
 Diffs and opened files appear as a page over the graph with a close button at the top right. A
 menu closes when you click anywhere outside it or press **Esc**, and the arrow keys move through
@@ -764,7 +786,7 @@ colours there, and a white logo is drawn dark. An SVG works best.
 
 ## Keyboard shortcuts
 
-The **Shortcuts** button at the top right (or **F1**) shows all of them in the app, with a filter to
+The keyboard button at the top right (or **F1**) shows all of them in the app, with a filter to
 find one by what it does or by its key.
 
 | | |
