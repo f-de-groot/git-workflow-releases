@@ -74,6 +74,11 @@ SSH remotes keep working through your own `~/.ssh/config` and agent. You can pic
 per workspace and provider, and it is used only where HTTPS is not an option. A remote can be
 switched over with **right-click the remote -> Switch to HTTPS**.
 
+Bitbucket no longer takes SSH on `bitbucket.org`; it moved to `ssh.bitbucket.org`. A remote that
+still points at the old host fails on every fetch and push, so right-clicking it offers
+**Switch URL to ssh.bitbucket.org** (your key keeps working there), and the error after a failed
+push offers the same switch.
+
 ## The window
 
 Every button has one place, decided by what it works on:
@@ -82,16 +87,17 @@ Every button has one place, decided by what it works on:
   is a tab with the project's favicon (or the app icon when it has none) and its name, plus the
   number of commits a push would send on the open one, and they are remembered between sessions. On the right **Repos**, then
   **Worktree** inside a worktree, and then **Pull requests** (once you have signed in to GitHub or
-  Bitbucket), **PR review** and **Settings** (click it again, or the close button in
-  Settings, to close it). With repo tabs switched off, the repo and current branch are shown
-  instead.
+  Bitbucket), **PR review**, **Settings** (click it again, or the close button in
+  Settings, to close it) and, on the far right, **Shortcuts**. With repo tabs switched off, the
+  repo and current branch are shown instead.
 - **Second row - the views:** **Git** (Ctrl+1), **Claude** (Ctrl+2), **Explorer** (Ctrl+3),
   **Terminal** (Ctrl+4), **Issues** (Ctrl+5) and **Worktrees** (Ctrl+6) on the left, and on the
   right **the buttons of the view you are in** - always in the same spot, with the view's **+**
   button (**New issue**, **New worktree**) last and, for a website,
   **Preview** (the local site of the repository or worktree on screen) on the far right in
-  every view, with a green dot when the local web server serves it. The view you are in is
-  the blue one. In the Claude view the order is **Tasks** (a chat) or **Prompt history** (Claude
+  every view; its tooltip says whether the local web server serves it. Every view has a colour
+  of its own: the view you are in is filled in it, and its session or file tabs take the same
+  colour. In the Claude view the order is **Tasks** (a chat) or **Prompt history** (Claude
   Terminal), **Skills**, **Presentation**, **Preview**. In the Claude and Terminal views a new session is the **+** right
   after the last session tab. In a narrow window the
   other views show only their icon. Views you never use can be switched off in
@@ -451,18 +457,39 @@ until you open it.
 
 ### The pull request overview
 
-**Pull requests** in the top row lists the open pull requests of all your accounts together: on
+**Pull requests** in the top row opens a page, like Settings, that lists the open pull requests
+of all your accounts together (click the button again or the ✕ to close it): on
 GitHub those of your organisations and your own repositories, on Bitbucket those of the
-workspaces set in Settings -> Workspace (only repositories updated in the last 30 days). The
-number on the button is the new pull requests you have not approved yet. Three tabs:
+workspaces set in Settings -> Workspace. Only pull requests that still wait for a reviewer are
+listed: a colleague's pull request that is already **Approved** or **In review** is left out.
+Yours are always listed, whatever their state. The number on the button is the new pull requests
+of colleagues you have not approved yet. Four tabs:
 
-- **New** - opened by a colleague in the last 7 days (the number is a setting) and not a draft.
+- **New** - everything opened in the last 7 days (the number is a setting), yours included and
+  marked **Yours**; drafts of colleagues are left out.
 - **Mine** - your own open pull requests, drafts included, so you see what is still waiting.
-- **All** - every open pull request, grouped per repository.
+- **This repo** - the pull requests of the repository open in the app (matched on its
+  GitHub or Bitbucket remotes).
+- **All** - everything in the list, grouped per repository.
+
+**Last [N] days** sets how old a pull request may be to be listed: 30 days by default, anything
+from 1 to 365. Lowering it shortens the list at once; raising it fetches again. The search field
+filters on repository name, and the menu next to it sorts by date: **Newest first**, **Oldest
+first** or **Recently updated**.
 
 Each row shows the repository, number, author, age and branches, and where the pull request
 stands: **Not reviewed**, **In review**, **Changes requested** or **Approved**, plus **Approved by
-you** when you approved it yourself. Click the title to open it in the browser.
+you** when you approved it yourself. Click the title to open it in the browser. The list is laid
+out in columns, so every status and button sits under the one above it; hover over any of them
+for a tooltip. The action columns act on the pull request directly:
+
+- **PR review** opens a PR review tab that reviews this pull request right away with the
+  `pr-review` skill.
+- **✓** approves it. Greyed out for your own pull requests and once you have approved it; the
+  tooltip says why.
+- **✕** closes it without merging, after asking. On Bitbucket that is a decline, which cannot be
+  undone; on GitHub it can be reopened.
+- The arrow opens it in the browser.
 
 With the background check on, the app looks every 5 minutes and sends a Windows notification for
 new pull requests and for a colleague approving one of yours. Clicking it opens the overview on
@@ -737,7 +764,7 @@ colours there, and a white logo is drawn dark. An SVG works best.
 
 ## Keyboard shortcuts
 
-The keyboard button at the top right (or **F1**) shows all of them in the app, with a filter to
+The **Shortcuts** button at the top right (or **F1**) shows all of them in the app, with a filter to
 find one by what it does or by its key.
 
 | | |
