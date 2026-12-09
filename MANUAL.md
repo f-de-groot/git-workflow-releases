@@ -103,11 +103,15 @@ Every button has one place, decided by what it works on:
   other views show only their icon. Views you never use can be switched off in
   **Settings -> General**.
 - **Git view buttons:** search (the magnifier, or **Ctrl+F**), **Refresh**, **Fetch**, **Pull**,
-  **Push**, **Undo**, and **Pop stash** when there is a stash. The arrow next to Pull and Push picks
+  **Push**, **Undo**, and **Pop stash** when there is a stash. Refresh, Fetch and Undo are icons;
+  rest the pointer on one for its name, and on Undo for what it would take back. When an
+  automatic fetch fails, the Fetch icon becomes a warning sign with the error in its tooltip.
+  The arrow next to Pull and Push picks
   what a click on the button does (for Push: push, push and set upstream, or force push with
   lease), and the choice is remembered. With Pull set to fetch, the separate Fetch button goes
-  away. **Push** shows how many commits it would send, and so does the repo tab next to the
-  branch name (as of the last fetch). A force push always asks first, and the button then
+  away. **Pull** shows how many commits it would bring in and **Push** how many it would send,
+  and so does the repo tab next to the branch name (as of the last fetch); a button with
+  something to do is tinted blue. A force push always asks first, and the button then
   reads **Force push** in red. While
   the graph is filtered, a yellow **Only 'X'** or **N branches hidden** button in front of them
   shows everything again.
@@ -175,8 +179,10 @@ the clone. **Cancel** stops the clone instead and deletes the folder it was fill
 
 Five columns: **branch and tag labels** (tinted in the lane colour of their branch, local and
 remote merged into one label with a monitor and a cloud icon), the **graph** itself, the
-**message**, the **commit** hash and the **date**. Drag the separators to resize; the widths are
-remembered. A commit with several branches or tags lists them all, one under the other, and its
+**message**, the **commit** hash and the **date**. The date is as short as its age allows: the
+time for today, weekday and time for this week, day and month for this year, with the full date
+and time in its tooltip. Drag the separators to resize; the widths are remembered and grow with
+the graph font size. A commit with several branches or tags lists them all, one under the other, and its
 row grows to fit them.
 
 - **Click a commit** to open its files and diff over the graph. **All files** shows the whole
@@ -541,7 +547,7 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   Claude's answers and the files it changed. The **Claude Terminal** button brings it back, and the
   chat picks up again with the earlier turns read back and a **Continued here** line. To open new
   sessions as a chat, set **Settings → Claude → Open as** to **GitWorkflow Chat**.
-- **How much of Claude's work you see** in a chat: **Everything** (every step), **Compact** (the steps
+- **How much of Claude's work you see** in a chat: **Everything** (every step), **Condensed** (the steps
   fold into lines such as "Read 3 files, ran 2 commands" that open to them, while everything Claude
   writes stays in sight) or **Answers only** (the answers, including what Claude replied to a
   prompt you sent while it worked). Set the default in **Settings → Claude → Chat shows**, or switch it for
