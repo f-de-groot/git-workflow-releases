@@ -98,7 +98,7 @@ Every button has one place, decided by what it works on:
   every view; its tooltip says whether the local web server serves it. Every view has a colour
   of its own: the view you are in is filled in it, and its session or file tabs take the same
   colour. In the Claude view the order is **Tasks** (a chat) or **Prompt history** (Claude
-  Terminal), **Skills**, **Presentation**, **Preview**. In the Claude and Terminal views a new session is the **+** right
+  Terminal), **Skills**, **Checklist**, **Preview**. In the Claude and Terminal views a new session is the **+** right
   after the last session tab. In a narrow window the
   other views show only their icon. Views you never use can be switched off in
   **Settings -> General**.
@@ -120,8 +120,8 @@ Every button has one place, decided by what it works on:
 
 ### A view in a separate window
 
-The **Git**, **Explorer**, **Issues** and **Worktrees** views can each be opened in a window of
-their own, per repository: the window button at the far right of the view bar opens the view of
+The **Git**, **Explorer**, **Issues**, **Worktrees**, **Claude** and **Terminal** views can each be
+opened in a window of their own, per repository: the window button at the far right of the view bar opens the view of
 the repository on screen beside the main window. The Explorer of one repository and the Explorer
 of another can each have their own window; asking for one that is already open brings it to the
 front.
@@ -135,6 +135,11 @@ front.
   from the Git view opens the file in the separate Explorer window, a worktree opened from a
   separate Worktrees window opens as a repository tab in the main window.
 - The Explorer saves its open files before it moves, and opens them again in the new window.
+- **Claude and Terminal sessions move along without stopping:** a shell or Claude Terminal keeps
+  its screen and scrollback, a chat keeps its Claude process, even in the middle of an answer.
+  Docking back, closing the window or closing the repository hands them back the same way. The
+  questions before closing the app, installing an update or removing a worktree count the
+  sessions in every window.
 - **Closing a repository tab** closes its separate windows as well, and **closing the app**
   closes them all. A file that could not be saved is asked about first; keep it and the window,
   and the tab or the app, stays open.
@@ -531,9 +536,9 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   the same name (as **/rename** does), so **/resume** lists it under that name; in Claude Terminal
   only the tab changes. Typing **/rename a name** in a chat renames the tab as well, and a
   conversation you pick up with **/resume** brings its name to the tab.
-- **A Claude session opens in Claude Terminal**, Claude Code's own interface. **Show in GitWorkflow
-  Chat** in the view row continues the same conversation as a chat the app draws: your prompts,
-  Claude's answers and the files it changed. **Show in Claude Terminal** brings it back, and the
+- **A Claude session opens in Claude Terminal**, Claude Code's own interface. The **GitWorkflow
+  Chat** button in the view row continues the same conversation as a chat the app draws: your prompts,
+  Claude's answers and the files it changed. The **Claude Terminal** button brings it back, and the
   chat picks up again with the earlier turns read back and a **Continued here** line. To open new
   sessions as a chat, set **Settings → Claude → Open as** to **GitWorkflow Chat**.
 - **How much of Claude's work you see** in a chat: **Everything** (every step), **Compact** (the steps
@@ -709,14 +714,22 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 - **Drag a file onto a terminal tab** (a screenshot, say) and its path lands on the prompt, ready
   for you to type a question after it.
 
-## Client presentation
+## Checklist and client presentation
 
-The **Presentation** button (Claude view) turns work into slides for the client, saved as a PDF to
-send: work that is done (what a session or a branch changed, or the website as a whole), or work
-that is still to be done, as a proposal. A separate Claude run writes them: it only reads the
-repository, uses the model and effort set for presentations, and leaves your session free to go
-on with other work. Switch the button on with **Client presentation** under **Settings ->
-Claude**.
+The **Checklist** menu (Claude view) has two choices. Switch it on with **Checklist and client
+presentation** under **Settings -> Claude**.
+
+- **Checklist** asks the Claude session on screen for every change it made as an artifact on
+  claude.ai: grouped A, B, C, numbered A1, A2, B1, each point with a checkbox that stays ticked, so
+  you can check the work by hand. Claude replies with the link. Where Claude Code offers no
+  Artifact tool, Claude makes it a doc on claude.ai instead, with a task to tick per point.
+- **Presentation for the client** turns work into slides for the client, saved as a PDF to send,
+  as described below.
+
+A presentation is about work that is done (what a session or a branch changed, or the website as
+a whole), or work that is still to be done, as a proposal. A separate Claude run writes it: it
+only reads the repository, uses the model and effort set for presentations, and leaves your
+session free to go on with other work.
 
 - **Making one:** fill in the client's name, who it is addressed to (optional; the
   text is written to them and their name is on the cover), the website for the links (see below)
@@ -852,8 +865,8 @@ it to read the explanation, or click it to keep it open.
   and the conversation size it starts from, the model and effort for resolving conflicts, the model that writes commit messages, the
   command a new Claude session runs, and
   the check that tells you whether Claude is usable. **Claude Code default** leaves the choice to
-  your own Claude Code settings. **Client presentation** switches the Presentation button
-  on, with the model and effort presentations are written with (Sonnet at medium effort by
+  your own Claude Code settings. **Checklist and client presentation** switches the Checklist
+  menu on, with the model and effort presentations are written with (Sonnet at medium effort by
   default, for speed), the default screenshot sizes and the name and logo your presentations are
   signed with.
 - **Repository** - commit signing (GPG or SSH, with **Test signing** that signs a throwaway
@@ -868,7 +881,8 @@ it to read the explanation, or click it to keep it open.
   **Include GitHub and Bitbucket sign-in tokens**, and the app asks once to confirm. An import shows it first when the file
   would change the command that starts Claude or your external editor, and only takes tokens for
   the hosting accounts in the file itself. **Toolbars, tabs & buttons** also sets the size of every
-  button in the app, so they are the same size everywhere.
+  button in the app, so they are the same size everywhere. **Window** asks before closing the app
+  and has **Show tooltips**: every button has a short tooltip, which you can switch off here.
 - **About** - version, update check, and a link back to this manual.
 
 ## When something goes wrong
