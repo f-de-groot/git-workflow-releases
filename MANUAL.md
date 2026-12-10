@@ -135,6 +135,9 @@ front.
   the main window, and nothing is lost.
 - In the main window that view shows **is open in a separate window**, with **Show window** and
   **Dock back**.
+- **Switching repository tabs** brings that repository's separate windows to the front (a
+  minimized one is restored), so the window you see is always the one of the tab you picked. The
+  main window keeps the keyboard.
 - An action that belongs to another view goes to the window that has it: **Show in Explorer**
   from the Git view opens the file in the separate Explorer window, a worktree opened from a
   separate Worktrees window opens as a repository tab in the main window.
@@ -669,6 +672,9 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   **Deny**. This happens mostly in plan mode, which asks before anything that does not only look
   around, even when your Claude command skips permissions. The tab waits for your answer, with a
   notification when you are elsewhere; **Stop** denies what is still open.
+- **When Claude asks you something,** a card above the field shows its questions with their options:
+  pick one (or several, where it says *Pick any*), or type your own answer, then **Send answers**.
+  **Skip** answers nothing; Claude then goes on with sensible defaults or asks in plain text.
 - **What Claude is doing** shows as a dot after the title of its tab: coral and pulsing while
   Claude works, a yellow ring while it waits for your answer (a permission question, say), and green for
   an answer that finished while you were looking elsewhere - until you look at that tab. Hover the
