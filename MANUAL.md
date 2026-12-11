@@ -211,7 +211,8 @@ Close the changes panel and it stays closed until the working tree is clean agai
 the row. In the panel:
 
 - Left: **Staged** and **Changes**, with each file's state as a letter: **M** modified, **A**
-  added, **D** deleted, **R** renamed, **?** untracked and a red **U** for a conflict. Hover a
+  added, **D** deleted, **R** renamed, a green **+** for a new file Git does not track yet and a
+  red **U** for a conflict. Hover a
   file for its stage or unstage button, or use **Stage all** / **Unstage all**. Right-click a file
   for **Stash this file**, **Show in Explorer view** (which opens it in the Explorer view at its
   first change) or **Discard changes**.
