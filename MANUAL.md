@@ -166,11 +166,19 @@ message has an **Undo** button.
 
 ## Open, clone or create a repository
 
-**Repos** has four entries: **Clone repository…**, **Open repository…** (a folder that is
-already a repository), **Create repository…** (a new repository at GitHub or Bitbucket, with a
+**Repos** has four entries: **Clone repository…**, **Open repository or folder…** (a repository,
+or any project folder), **Create repository…** (a new repository at GitHub or Bitbucket, with a
 **Clone now** button afterwards) and **Initialise a folder…** (`git init` on a folder you already
-have). With no repository open, the Git view offers **Open repository…** and **Clone
+have). With no repository open, the Git view offers **Open repository or folder…** and **Clone
 repository…** as well.
+
+A folder that is not a Git repository opens as a tab like any other. Claude, the Explorer (search,
+Go to file and Go to symbol included) and the Terminal work on it as it is; Git, Issues and
+Worktrees are greyed out in the view bar, and File history and Blame are left out of the Explorer.
+**Initialise Git** at the top of the window (also in the command palette) makes the folder a
+repository - `git init`, a `main` branch and an empty initial commit - in the same tab, with its
+terminals, Claude sessions and open files kept. A `git init` in the folder's own terminal is
+picked up too.
 
 Cloning shows git's own progress and opens the clone when it is done. A large repository can take
 a while: **Run in background** (or **Esc**) closes the dialog and lets the clone carry on, with its
