@@ -103,9 +103,9 @@ Every button has one place, decided by what it works on:
   other views show only their icon. Views you never use can be switched off in
   **Settings -> General**.
 - **Git view buttons:** search (the magnifier, or **Ctrl+F**), **Refresh**, **Fetch**, **Pull**,
-  **Push**, **Undo**, and **Pop stash** when there is a stash. Refresh, Fetch and Undo are icons;
+  **Push**, **Undo**, and **Pop stash** when there is a stash. Refresh and Undo are icons;
   rest the pointer on one for its name, and on Undo for what it would take back. When an
-  automatic fetch fails, the Fetch icon becomes a warning sign with the error in its tooltip.
+  automatic fetch fails, the Fetch button shows a warning sign, with the error in its tooltip.
   The arrow next to Pull and Push picks
   what a click on the button does (for Push: push, push and set upstream, or force push with
   lease), and the choice is remembered. With Pull set to fetch, the separate Fetch button goes
@@ -241,6 +241,12 @@ pull, push, **Create pull request…**, check out, **Create branch here…**, **
 **Rename branch…**, pin, hide or solo in the graph, **Edit commit message…**, **Revert commit**,
 **Create worktree from this commit** and, always in the last group, **Reset to this commit** and
 the deletes (also several branches at once after Ctrl-clicking them).
+
+The menu of a local branch has every choice of the toolbar's Pull button - **Fetch all**, **Pull**
+(fast-forward if possible, fast-forward only, or rebase) - plus **Push** and **Force push (with
+lease)**, so you can force push a branch without checking it out. It always asks first. A branch
+that is not checked out can only be pulled by fast-forward; **Pull (rebase)** is greyed out until
+you check it out.
 
 Right-click a tag - in the sidebar or on its label in the graph - for the same kind of menu, in
 the same order: **Push tag**, the actions on its commit, **Create branch here…** and
