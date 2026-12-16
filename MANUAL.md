@@ -65,7 +65,7 @@ Signing in gets you:
 - **push and pull over HTTPS without an SSH key** - no more credential popups for these hosts;
 - **Browse GitHub… / Browse Bitbucket…** in the clone dialog, a searchable list of your repositories;
 - pull requests **inside the app**: the list, the diff, creating one, and merging it;
-- creating a new repository at the host from **Repos -> Create repository…**.
+- creating a new repository at the host from **Repos -> Create repository**.
 
 Bitbucket team workspaces cannot be listed by an app any more, so fill in their slugs
 (comma separated, the part after `bitbucket.org/`) in the same panel.
@@ -166,11 +166,11 @@ message has an **Undo** button.
 
 ## Open, clone or create a repository
 
-**Repos** has four entries: **Clone repository…**, **Open repository or folder…** (a repository,
-or any project folder), **Create repository…** (a new repository at GitHub or Bitbucket, with a
-**Clone now** button afterwards) and **Initialise a folder…** (`git init` on a folder you already
-have). With no repository open, the Git view offers **Open repository or folder…** and **Clone
-repository…** as well.
+**Repos** has four entries: **Clone repository**, **Open repository or folder** (a repository,
+or any project folder), **Create repository** (a new repository at GitHub or Bitbucket, with a
+**Clone now** button afterwards) and **Initialise a folder** (`git init` on a folder you already
+have). With no repository open, the Git view offers **Open repository or folder** and **Clone
+repository** as well.
 
 A folder that is not a Git repository opens as a tab like any other. Claude, the Explorer (search,
 Go to file and Go to symbol included) and the Terminal work on it as it is; Git, Issues and
@@ -237,20 +237,21 @@ the row. In the panel:
 ## Branches, merging and rebasing
 
 Right-click a branch - in the sidebar or on its label in the graph, it is the same menu - for
-pull, push, **Create pull request…**, check out, **Create branch here…**, **Copy branch name**,
-**Rename branch…**, pin, hide or solo in the graph, **Edit commit message…**, **Revert commit**,
-**Create worktree from this commit** and, always in the last group, **Reset to this commit** and
-the deletes (also several branches at once after Ctrl-clicking them).
+pull, push, **Create pull request**, check out, **Edit commit message**, **Revert commit**, then
+everything about the branch itself together: **Create branch here**, **Rename branch**, **Copy
+branch name**, and hide, solo or pin it in the graph. Below that **Create tag here** and **Create
+worktree from this commit** and, always in the last group, **Reset to this commit** and the
+deletes (also several branches at once after Ctrl-clicking them).
 
 The menu of a local branch has every choice of the toolbar's Pull button - **Fetch all**, **Pull**
-(fast-forward if possible, fast-forward only, or rebase) - plus **Push** and **Force push (with
+(fast-forward if possible, fast-forward only, or rebase) - plus **Push** and **Push (force with
 lease)**, so you can force push a branch without checking it out. It always asks first. A branch
 that is not checked out can only be pulled by fast-forward; **Pull (rebase)** is greyed out until
 you check it out.
 
 Right-click a tag - in the sidebar or on its label in the graph - for the same kind of menu, in
-the same order: **Push tag**, the actions on its commit, **Create branch here…** and
-**Create tag here…**, **Copy tag name**, and last **Reset to this commit**, **Delete tag** and
+the same order: **Push tag**, the actions on its commit, **Create branch here**, **Create tag
+here** and **Copy tag name**, and last **Reset to this commit**, **Delete tag** and
 **Delete tag on** the remote. A right-click anywhere else on a commit row opens the commit's own
 menu, with the same groups in the same order.
 
@@ -288,7 +289,8 @@ Or resolve them in the terminal, or press **Abort merge / Abort rebase** in the 
 **Undo** among the Git buttons reverses the last thing the app did in this repository: a commit
 (`reset --soft`, so the files come back staged), a merge or rebase, creating or deleting a
 branch, or deleting a stash. The arrow next to it shows the last ten; you undo one step at a time.
-Has the repository moved on since, the undo refuses and changes nothing. The list is not
+Has the repository moved on since, or is another branch checked out, the undo refuses, says why
+and changes nothing. The list is not
 persisted: it starts empty when the app starts.
 
 ## Worktrees
@@ -307,10 +309,10 @@ at once without stashing or switching is the point of the whole app.
   your local site server actually serves it on. Optionally the app can create and remove that site
   per worktree (**Settings -> Repository -> Local site server**).
 - **Worktree** in the top row, while you are in a worktree, holds the two ways to end it:
-  - **Finish worktree…** is how work leaves a worktree: commit, push, then either open a
+  - **Finish worktree** is how work leaves a worktree: commit, push, then either open a
     **pull request** or **merge locally**, then clean up the worktree and (optionally) the branch.
     It stops at the first thing that fails, with nothing removed yet.
-  - **Remove worktree…** only removes the working directory and keeps the branch and its commits.
+  - **Remove worktree** only removes the working directory and keeps the branch and its commits.
 
 New worktrees are created from the repository itself, never from inside another worktree, and a
 branch can only be checked out in one worktree at a time.
@@ -418,7 +420,7 @@ branch can only be checked out in one worktree at a time.
   down to the file. **Alt+F1** unfolds the tree to the file on screen and selects it; the pin
   above the tree does that for every file you open.
 - **Right-click a file or folder** for new file, new folder, cut, copy, paste, duplicate, rename,
-  copy path, **Find in folder…**, **Show in File Explorer**, file history or blame, and last **Delete** (to the Recycle
+  copy path, **Find in folder**, **Show in File Explorer**, file history or blame, and last **Delete** (to the Recycle
   Bin, so it can be restored). **New file** and **New folder** on a file create it in the folder
   that file sits in; right-click the empty space below the rows for the repository root.
   **Drag a row onto a folder** to move it, or hold **Ctrl** while dropping to copy it. The buttons
@@ -467,7 +469,7 @@ branch can only be checked out in one worktree at a time.
   files and vendor folders are left out here.
   - **File mask:** type globs in the mask field, separated by commas - `*.php, *.ts` - and a leading
     `!` leaves files out (`!*.test.ts`).
-  - **Find in folder…** on the right-click menu of the tree searches only that folder (for a file,
+  - **Find in folder** on the right-click menu of the tree searches only that folder (for a file,
     the folder it is in), even when it is `vendor/` or ignored. The popup shows **in** *folder*;
     its **x** searches the whole project again.
   - **Replace in files:** **Ctrl+Shift+R** (or the replace button in the popup) shows a second row.
@@ -495,7 +497,7 @@ with **Open in browser** and **Merge** (merge commit, squash and merge, or rebas
 a confirmation). After a merge the app fetches right away, so the merge commit shows up in the
 graph without a Fetch by hand.
 
-**Right-click a branch -> Create pull request…** opens the create dialog: source and target
+**Right-click a branch -> Create pull request** opens the create dialog: source and target
 repository (so a fork works too), the branches, a title and a description, or **Write title and
 description with Claude** to have Claude write them from the commits and the diff. Afterwards
 you get the URL of the new pull request.
@@ -722,7 +724,7 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   explicitly. With a long list, type in the search field at the top to find a skill by name or
   description (Enter opens the first hit), and click a group heading to fold or unfold it; the
   claude.ai and plugin groups start folded, and the app remembers what you folded. Click a
-  skill to open it, or **New skill…** at the bottom to write one. The editor
+  skill to open it, or **New skill** at the bottom to write one. The editor
   shows the whole `SKILL.md`; on the right, describe what the skill should do (or what should
   change) and click **Ask Claude**: Claude writes or rewrites the skill and puts it in the editor,
   with **Undo** if you prefer the old version. Left empty, it sharpens the description and
@@ -907,15 +909,21 @@ it to read the explanation, or click it to keep it open.
   of all your settings as one JSON file. Sign-in tokens only go into the file when you tick
   **Include GitHub and Bitbucket sign-in tokens**, and the app asks once to confirm. An import shows it first when the file
   would change the command that starts Claude or your external editor, and only takes tokens for
-  the hosting accounts in the file itself. **Toolbars, tabs & buttons** also sets the size of every
-  button in the app, so they are the same size everywhere. **Window** asks before closing the app
-  and has **Show tooltips**: every button has a short tooltip, which you can switch off here.
+  the hosting accounts in the file itself. **Sidebar and menus** also sets the size of every
+  menu, and **Toolbars, tabs & buttons** that of every button in the app, so they are the same size
+  everywhere. **Window** asks before closing the app and has **Show tooltips**: every button has a short tooltip, which you can switch off here.
 - **About** - version, update check, and a link back to this manual.
 
 ## When something goes wrong
 
 **"git was not found on PATH"** - install git, then restart GitWorkflow so it picks up the new
 `PATH`.
+
+**A fetch, pull or push fails** - the message starts with the cause; what git itself printed is
+below it in small type. When GitHub or Bitbucket refuses the connection, the app first checks your
+sign-in and your access to the repository, so it can tell a problem on their side from one on
+yours. It also asks their public status page whether there is an outage (only after a failure, and
+without any of your details). **Sign in to ... again** appears only when that is the solution.
 
 **A Claude button does nothing, or Claude is greyed out** - it is almost always one of four: `claude`
 is not installed, only the desktop app is installed, you are not signed in on this machine, or
