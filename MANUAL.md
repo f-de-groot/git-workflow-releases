@@ -666,7 +666,8 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 - **Whether Claude is done** shows in one line above the input field: *Claude is working* (with
   how long, and **Stop**), *Still running in the background* when the answer is in but a command
   or subagent Claude started in the background is still going (Claude continues by itself when it
-  finishes), and a green **Done** once nothing is left. The dot on the tab and the "Claude has
+  finishes; the line then says that Claude is picking it up), and a green **Done** once nothing is
+  left. The dot on the tab and the "Claude has
   finished" notification wait for that same moment.
 - **How large the conversation is** shows under the field ("42k context"). Every step sends the
   whole conversation to Claude again, so a long one uses up your Claude limits faster even when
@@ -745,13 +746,18 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 
 ## Checklist and client presentation
 
-The **Checklist** menu (Claude view) has two choices. Switch it on with **Checklist and client
-presentation** under **Settings -> Claude**.
+The **Checklist** menu (Claude view) makes a checklist of the session on screen, or a presentation
+for the client. Switch it on with **Checklist and client presentation** under **Settings -> Claude**.
 
 - **Checklist** asks the Claude session on screen for every change it made as an artifact on
   claude.ai: grouped A, B, C, numbered A1, A2, B1, each point with a checkbox that stays ticked, so
   you can check the work by hand. Claude replies with the link. Where Claude Code offers no
   Artifact tool, Claude makes it a doc on claude.ai instead, with a task to tick per point.
+- **Checklist from the plan** turns the plan Claude made in this session into the same kind of page,
+  with every planned step to tick off, so you can see where you are. This choice and the next one
+  appear only when the session has a plan.
+- **Test checklist from the plan** lists what to test once the plan is carried out: the page or URL,
+  the steps and the expected result, each with a checkbox.
 - **Presentation for the client** turns work into slides for the client, saved as a PDF to send,
   as described below.
 
