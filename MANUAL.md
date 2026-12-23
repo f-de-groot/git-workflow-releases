@@ -603,6 +603,7 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   many subagents for each prompt you send, only where they help (independent work in parallel,
   for example). The setting goes along with each prompt as it is sent, so one prompt can allow
   three agents and the next none; a task waiting in line keeps the value it was given with.
+  An agent or command that finishes in the background does not start the count over.
   Multi-agent workflows are not available in the chat.
 - **Stop an agent:** while agents run, the *agents running* line above the field lists them, each
   with a stop button (and **Stop all** when there are more). A stopped agent does not finish its
