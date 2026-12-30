@@ -836,6 +836,25 @@ project, one or more jobs, and what the e-mail leaves open. Correct what is not 
 - **When dropping from your mail program does nothing**, save the e-mail as a file and drop that.
 - The app never answers the sender. The text goes to Claude, like everything you type in a chat.
 
+### Today
+
+**Jobs → Today** is one list of what to do first, with the reason on every row:
+
+1. **What waits for you:** a job with a question, a job that failed, a pull request that waits for your review, and
+   your own pull requests that were approved or need changes.
+2. **Your agenda**, in order of time.
+3. **What is due** today or before.
+4. **Issues of a high priority.**
+5. **E-mail somebody waits for an answer to**, the oldest first. This needs the inbox, see below.
+
+- **Connect the planner** once, with the button at the top. You sign in through your browser. The app reads your agenda,
+  tasks and issues, and changes nothing there. Without the planner the list has the other parts.
+- **Start job** opens **New job** with what the planner says. Read it, change it, and start it. From then on the row
+  shows how far the job is.
+- **Drag a row** to change the order (or **Alt+Up** and **Alt+Down**). It holds for the day; **Usual order** drops it.
+- **Earlier today and long overdue**, at the bottom, has what is over and what was due more than two weeks ago.
+- Repeating events in your agenda are not shown.
+
 ### The inbox
 
 With the mail app BE-Mail on this computer, **Jobs → Inbox** shows your mail. Click a conversation to read it.
