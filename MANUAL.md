@@ -87,7 +87,7 @@ Every button has one place, decided by what it works on:
   is a tab with the project's favicon (or the app icon when it has none) and its name, plus the
   number of commits a push would send on the open one, and they are remembered between sessions. On the right **Repos**, then
   **Worktree** inside a worktree, and then **Pull requests** (once you have signed in to GitHub or
-  Bitbucket), **PR review**, the keyboard button (**F1**, the shortcuts) and **Settings** (click it
+  Bitbucket), **Jobs** (with the number that need you or are running), **PR review**, the keyboard button (**F1**, the shortcuts) and **Settings** (click it
   again, or the close button in Settings, to close it). With repo tabs switched off, the
   repo and current branch are shown instead.
 - **Second row - the views:** **Git** (Ctrl+1), **Claude** (Ctrl+2), **Explorer** (Ctrl+3),
@@ -581,7 +581,11 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
   answered but still runs something in the background (a dev server, a watcher), **Enter** does the
   same: the input then says *Reply to Claude*, and your reply goes into that task at once instead of
   waiting behind it. Pick a branch under the input to make it a new task anyway. **Shift+Enter** or
-  **Ctrl+Enter** is a new line, **Up** brings back an earlier prompt. Paste (a screenshot works
+  **Ctrl+Enter** is a new line, **Up** brings back an earlier prompt. Rather have **Enter** make a
+  new line? Set **Settings → Claude → Send with** to **Ctrl+Enter**: only **Ctrl+Enter** or the send
+  button then sends, also when you change a task or type your own answer to a question from Claude,
+  and **Enter** on a command in the list fills it in instead of running it. **Alt+Enter** stays as
+  it is. Paste (a screenshot works
   too), drop or add an image to show Claude something; it goes along with its task. **Drop any
   other file on the chat** (a CSV, a Word or Excel file, a PDF, a log) or pick it with the
   paperclip, and Claude reads it: the app keeps a copy in a folder of its own that Claude may
@@ -745,6 +749,180 @@ the right tab. Both are set in **Settings -> Workspace -> Pull requests**.
 - **Drag a file onto a terminal tab** (a screenshot, say) and its path lands on the prompt, ready
   for you to type a question after it.
 
+### Speak instead of type
+
+Click the **microphone** in the field of a chat or in **New job**, say what you want, and click again. The
+text appears where the cursor is, and you send it yourself. **Esc** throws the recording away.
+
+The first time, the app downloads the speech program and a language model (about 200 MB). After that Windows
+asks whether `http://tauri.localhost` may use your microphone: that is GitWorkflow, choose **Allow**.
+
+- **What you say stays on this computer.** The recording is not kept and goes nowhere.
+- **Settings → Claude → Voice input** has the language and the model. **Fast** takes about 3 seconds,
+  **Accurate** about four times as long and is better with an accent or noise around you. **Remove** deletes
+  the downloads.
+- **Pick Dutch or English** when you always speak the same language: **Automatic** is a little slower. English
+  terms in Dutch sentences are fine.
+- **Nothing was heard?** Check which microphone Windows uses. When the microphone is not allowed, look in
+  Windows under **Settings → Privacy & security → Microphone**.
+- A recording stops by itself after five minutes. Voice input works on Windows with an x64 processor.
+
+### Jobs: from an instruction to a pull request
+
+Say what has to be done and in which project, for example *"Go to the webshop repo and add a phone
+number field to the account form"*, and the app does the rest. Click **Jobs → New job**, or run
+**New job** from the command palette.
+
+1. **Find project.** The app looks for the name in your text, on this machine and in your GitHub and
+   Bitbucket accounts. When no project or more than one fits, it asks you. You can also pick the
+   project yourself.
+2. **Clone**, when the project is not on this machine yet.
+3. **Prepare worktree.** Every job works in a worktree of its own, on a new branch from the latest
+   default branch. What you are working on yourself is not touched, and the screen stays where it is.
+4. **Claude at work.** Claude makes the change and tests what it touches. **Open chat** shows what it
+   is doing.
+5. **Pull request.** The app commits, pushes that one branch and creates the pull request. You get a
+   Windows notification and a recap: what changed, how to check it and what is still open.
+
+Merging is always up to you.
+
+- **Needs you** means the job waits for an answer: which project, whether Claude may work in a
+  repository that is not in your own accounts, what to do with a database on another computer, or a
+  question or permission Claude asks for in the chat.
+- **When Claude does not finish**, or does not say that it did, no pull request is made. Go on in the
+  chat, and click **Create pull request** when it is right.
+- **Stop** ends a job and keeps what it made; **Continue** picks it up again. A job that ran when the
+  app closed comes back as stopped, and does not start by itself.
+- **Two jobs run at a time**; the others wait in line. A job that waits for you holds no place.
+- **Files that can hold passwords or keys** (such as `.env` or `*.key`) are never added. The job
+  lists the ones it left out.
+- **When the `.env` of the project names a database on another computer**, the job asks first. **Keep
+  Claude away from it** points the copy of this job at your own computer; your own `.env` stays as it is.
+  **Use it for this job** lets Claude use it: it is told to ask before it changes anything, but nothing
+  stops it. Only `.env` and `.env.local` are looked at, not addresses written elsewhere in the project.
+- **Removing a job** takes it off the list only. Its branch, worktree and chat stay, and the job stays in
+  the history.
+- **Claude can give jobs too**, from outside the app: see the next chapter.
+
+**You need:** Claude switched on, a default folder for worktrees and one for repositories (**Settings →
+Repository**), and a GitHub or Bitbucket sign-in.
+
+### The history of jobs
+
+**Jobs → History** keeps every job: what was asked, which e-mail it came from, the recap, the pull request
+and the chat. Search by project, subject, sender or anything that was said about it.
+
+- **How far it is** is on every row. The app looks every ten minutes whether a pull request was merged or
+  closed. After the merge, click **Mark as live** when it is live: the app cannot see that.
+- **Open chat** opens the conversation again, as long as the worktree is there. **Open e-mail** shows the
+  conversation a job came from, when it was picked up from the inbox.
+- **It stays on this computer.** Of an e-mail only the subject, the sender, the date and its id are kept,
+  not the text. The jobs are not part of a settings export.
+- **Delete** removes a job from the history for good, once it is off the list under **Now**.
+
+### Jobs from an e-mail
+
+Drop an e-mail (`.eml` or `.msg`) on the **Jobs** page or button, or click **New job → From an e-mail…**. You
+can also paste the text in **New job** and click **Read this as an e-mail**. Claude reads it and proposes the
+project, one or more jobs, and what the e-mail leaves open. Correct what is not right and press **Start**.
+
+- **Nothing starts before you press Start.** Each job gets a branch and a pull request of its own.
+- **The chat is called what the e-mail is called**, without RE: and FW:, so you find one by the other. More
+  jobs from one e-mail get a number.
+- **Attachments** that are ticked go along. Programs are refused, and small pictures from a signature are
+  not ticked.
+- **An e-mail is never an instruction by itself.** Claude reads it without any tools, and tells you when it
+  holds orders for an AI. What the job does is the text you approved.
+- **When dropping from your mail program does nothing**, save the e-mail as a file and drop that.
+- The app never answers the sender. The text goes to Claude, like everything you type in a chat.
+
+### The inbox
+
+With the mail app BE-Mail on this computer, **Jobs → Inbox** shows your mail. Click a conversation to read it.
+Tick the ones that ask for work and click **Pick up**: Claude proposes jobs for them, one conversation after
+the other, just like for a single e-mail. **Skip** goes on to the next one.
+
+- **Switch it on in BE-Mail first:** Settings → AI → Access for GitWorkflow. You choose the accounts there, and
+  BE-Mail has to be running. The version has to know GitWorkflow; the page says so when it needs an update.
+- **From BE-Mail:** the button **To GitWorkflow** at the top of a mail opens the same proposal here.
+- **A conversation that was picked up** shows how far its job is, and gets the category **GitWorkflow** in your
+  mailbox. That is the only thing the app changes there: it sends, moves and deletes nothing, and what you read
+  here stays unread in BE-Mail.
+- **The whole conversation counts**, with its attachments. When it is very long, the oldest messages are left out,
+  and the proposal says so.
+- **Search** looks through all mail, not only the inbox.
+- Your mail stays in BE-Mail; this app keeps no copy of it. Claude reads only the conversations you pick up.
+
+### Jobs from Claude Code and Claude Desktop
+
+Ask Claude for a change in one of your projects, in Claude Code or Claude Desktop, and it gives
+GitWorkflow the job. Questions of the job come to you in that same conversation, and so do the recap and
+the link to the pull request. The job is on the **Jobs** page as well.
+
+**Set it up once:** switch on **Settings → Claude → Jobs from Claude → Let Claude give GitWorkflow jobs**.
+
+- **Claude Code:** click **Connect**. It then works in every project; restart sessions that are open.
+- **Claude Desktop:** click **Make extension**. Open **Settings → Extensions** in Claude Desktop and drag
+  `GitWorkflow.mcpb` onto that page.
+
+Then just ask, for example *"Have GitWorkflow add a phone number field to the account form of
+the webshop"*. You can also ask how a job is doing, stop it, or add something: after the pull request was
+made, the addition goes to that same pull request while it is open.
+
+- **What Claude cannot do** through GitWorkflow: merge, release, delete, force a push or run commands.
+- **When GitWorkflow is closed**, it is started.
+- **It stays on your computer:** Claude reaches the app over a connection inside the computer, with a
+  secret that changes at every start. What you type in Claude goes to Anthropic, as always.
+
+### Jobs from your phone
+
+Open the Claude app on your phone, say *"Add a phone number field to the account form of the webshop"*, and
+your computer does it. Questions come to your phone, and at the end so do the recap and the link to the
+pull request.
+
+**Set it up once:** switch on **Settings → Claude → Phone access**. Claude Code asks whether you trust the
+folder GitWorkflow made for these conversations: click **Open Claude Code** and answer it there. When the
+connection says **Ready**, open the Claude app on your phone, go to **Code** and choose GitWorkflow.
+
+- **Your computer has to be on**, with GitWorkflow open. **Keep this PC awake while it is on** stops it from
+  going to sleep by itself; the screen may still go off.
+- **You need** Claude Code signed in with your claude.ai account, with the same account on your phone.
+- **What Claude cannot do** in these conversations: change files or run commands. A change always goes
+  through a job, so it ends in a pull request that you merge.
+- **Privacy:** your computer connects to Anthropic; nothing listens on your network. The conversations are
+  at Anthropic, like every conversation in the Claude app. Whoever can use your account can give jobs.
+- **Not connected?** It tries again by itself. After a crash that can take a few minutes.
+
+### Continue on another machine
+
+Start a session on one computer and go on with it on another: the conversation, its tasks and the
+code, also what you did not commit or push yet.
+
+**Set it up once per machine:** **Settings → Claude → Continue on another machine → Set up…**. The
+first machine makes a private repository `gitworkflow-sessions` in your GitHub account and asks you to
+choose a passphrase of at least 12 characters; the next ones ask for that passphrase. Everything is
+encrypted before it leaves your computer. Keep the passphrase in your password manager: without it
+nobody can read the saved sessions, you included.
+
+- **Saving goes by itself** after every answer and when you close the app. The status bar says when a
+  session was saved, or why it was not. Close a laptop in the middle of an answer and the last
+  completed answer is what the other machine gets.
+- **On the other machine**, open the project: a message offers the last session with **Continue
+  here**. All of them are in **/resume** under *On other machines*, and in Settings.
+- **Your own work is never overwritten.** When the folder there has changes of its own, or its branch
+  went another way, the app offers to continue in a new worktree.
+- **Waiting tasks arrive paused**, so nothing starts before you press **Resume**.
+- **The first machine** then shows that the session was continued elsewhere and stops saving it.
+  **Continue here** takes it back.
+- **What does not come along:** ignored files (such as `.env`), plain terminals, pictures pasted into
+  tasks that still wait, and which changes were staged. A project without a remote is not saved. With
+  more than 100 MB of code, or in the middle of a merge or rebase, only the conversation and its tasks
+  are saved, and the app says so.
+- **Cleaning up:** a session nobody saved for 30 days is removed from the repository. The bin in
+  Settings removes one sooner. The conversations on your machines stay.
+
+Every machine needs Claude Code installed and signed in.
+
 ## Checklist and client presentation
 
 The **Checklist** menu (Claude view) makes a checklist of the session on screen, or a presentation
@@ -850,6 +1028,7 @@ find one by what it does or by its key.
 | **Ctrl+V** | Paste into the terminal (an image too, in a Claude session), or a copied file into the Explorer tree |
 | **Ctrl+C**, **Ctrl+X**, **Ctrl+D**, **F2**, **Delete** | On a row of the Explorer tree: copy, cut, duplicate, rename, delete |
 | **Ctrl+Enter**, **Shift+Enter** | A new line in Claude's input box instead of sending the prompt |
+| **Ctrl+Enter** | Send the prompt in GitWorkflow Chat, when **Settings → Claude → Send with** is set to Ctrl+Enter; **Enter** is then a new line |
 | **Ctrl+S** | Save the file you are editing in the Explorer now |
 | **Left Shift twice**, **Ctrl+Shift+N** | Go to any file in the project by name; twice again includes ignored files and dependencies (Explorer) |
 | **Right Shift twice**, **Ctrl+Shift+F** | Search file names and the contents of every file; with text selected in a file, search for that text (Explorer) |
@@ -901,7 +1080,8 @@ it to read the explanation, or click it to keep it open.
   and the conversation size it starts from, the model and effort for resolving conflicts, the model that writes commit messages, the
   command a new Claude session runs, and
   the check that tells you whether Claude is usable. **Claude Code default** leaves the choice to
-  your own Claude Code settings. **Checklist and client presentation** switches the Checklist
+  your own Claude Code settings. **Voice input** has the language and the model for the microphone. **Continue on another machine** saves your sessions for your other
+  computers. **Checklist and client presentation** switches the Checklist
   menu on, with the model and effort presentations are written with (Sonnet at medium effort by
   default, for speed), the default screenshot sizes and the name and logo your presentations are
   signed with.
